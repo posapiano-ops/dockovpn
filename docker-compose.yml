@@ -23,9 +23,27 @@ services:
     restart: always
     networks:
         - eth
+        - homebox-net
 
+        
+  dymo-relay:
+    image: alpine:3.22
+    container_name: dymo-relay
+    network_mode: "container:dockovpn"
+    depends_on:
+      - dockovpn
+    restart: unless-stopped
+    command:
+      - sh
+      - -c
+      - |
+        apk add --no-cache socat
+        exec socat TCP-LISTEN:1631,fork,reuseaddr TCP:10.9.12.100:631
 volumes:
     dockovpn_data:
 
 networks:
     eth:
+    homebox-net:
+    external: true
+    name: homebox_hb-eth

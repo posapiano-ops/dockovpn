@@ -22,10 +22,11 @@ services:
         - ./config/vars.easyrsa:/usr/share/easy-rsa/vars
     restart: always
     networks:
-        - eth
-        - homebox-net
-
-        
+      eth:
+      homebox-net:
+        aliases:
+          - dymo-gateway
+     
   dymo-relay:
     image: alpine:3.22
     container_name: dymo-relay

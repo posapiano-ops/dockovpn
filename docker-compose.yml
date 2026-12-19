@@ -45,5 +45,5 @@ volumes:
 networks:
     eth:
     homebox-net:
-    external: true
-    name: homebox_hb-eth
+        name: homebox_hb-eth
+        external: {}

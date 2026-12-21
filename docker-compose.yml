@@ -40,6 +40,7 @@ services:
       - |
         apk add --no-cache socat
         exec socat TCP-LISTEN:1631,fork,reuseaddr TCP:10.9.12.100:631
+
 volumes:
     dockovpn_data:
 

@@ -39,7 +39,9 @@ services:
       - -c
       - |
         apk add --no-cache socat
-        exec socat TCP-LISTEN:1631,fork,reuseaddr TCP:10.9.12.100:631
+        socat TCP-LISTEN:1631,fork,reuseaddr TCP:10.9.12.100:631 &
+        socat TCP-LISTEN:1632,fork,reuseaddr TCP:10.9.12.104:631 &
+        wait
 
 volumes:
     dockovpn_data:
